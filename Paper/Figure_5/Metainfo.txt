@@ -1,0 +1,13 @@
+Name of Quantlet: Can liquidity Dynamics warn of Stablecoin Depeg Risk - Figure 5
+
+Published in: Can Liquidity Dynamics Warn of a Stablecoin Depeg?
+
+Description: Plots economic net-benefit early-warning decision curves V(r) for 15-basis-point depeg warnings over 2024 cross-validation and the 2025-2026 holdout across cost-loss ratios r, together with the simulated user cost-loss ratio weight distribution.
+
+Keywords: Cryptocurrency, Blockchain, Stablecoins, Decentralized Finance, Liquidity, Depeg risk, Early Warning, Cost-Loss Analysis, Net Benefit, Decision Curves
+
+Author: Owen Chaffard
+
+Submitted: 15.12.2026
+
+Datafile: value_curves_summary.csv, simple_cost_loss_weights.csv

@@ -1,0 +1,13 @@
+Name of Quantlet: Can liquidity Dynamics warn of Stablecoin Depeg Risk - Figure 6
+
+Published in: Can Liquidity Dynamics Warn of a Stablecoin Depeg?
+
+Description: Compares percentage changes in CRPS, twCRPS, and 1%/99% quantile losses relative to full SCQF across feature-set and probabilistic-head ablations in calm versus stressed holdout forecast origins with 95% joint seed-and-time block-bootstrap intervals.
+
+Keywords: Cryptocurrency, Blockchain, Stablecoins, Decentralized Finance, Liquidity, Depeg risk, Ablation Study, Tail Risk, Generalized Pareto Distribution, Stress Regimes
+
+Author: Owen Chaffard
+
+Submitted: 15.12.2026
+
+Datafile: scqf_ablation_stress.csv

@@ -1,0 +1,13 @@
+Name of Quantlet: Can liquidity Dynamics warn of Stablecoin Depeg Risk - Figure 1
+
+Published in: Can Liquidity Dynamics Warn of a Stablecoin Depeg?
+
+Description: Compares liquidity near parity in Curve 3pool and Uniswap V3: StableSwap liquidity density across amplification parameters A, individual Uniswap V3 positions stacked at 6 April 2026 20:00 UTC, and hourly price and USDC-share gaps between both pools during Q1 2025.
+
+Keywords: Cryptocurrency, Blockchain, Stablecoins, Decentralized Finance, Liquidity, Depeg risk, Curve 3pool, Uniswap V3, Automated Market Makers, StableSwap
+
+Author: Owen Chaffard
+
+Submitted: 15.12.2026
+
+Datafile: positions_snapshot_20260406.csv, recorded_curve_snapshot_20260406.csv, pool_gaps_2025q1.csv

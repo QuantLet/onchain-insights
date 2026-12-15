@@ -1,0 +1,13 @@
+Name of Quantlet: Can liquidity Dynamics warn of Stablecoin Depeg Risk - Figure 4
+
+Published in: Can Liquidity Dynamics Warn of a Stablecoin Depeg?
+
+Description: Reports horizon-averaged probabilistic calibration diagnostics for the Sparse Covariate Quantile Forecaster (SCQF) across six training seeds with 95% joint seed-and-time block-bootstrap bands: PIT ECDF, lower/upper VaR exceedance calibration, and realized versus forecast Expected Shortfall severity.
+
+Keywords: Cryptocurrency, Blockchain, Stablecoins, Decentralized Finance, Liquidity, Depeg risk, Probabilistic Forecasting, PIT, Value at Risk, Expected Shortfall, Calibration
+
+Author: Owen Chaffard
+
+Submitted: 15.12.2026
+
+Datafile: pit_var_es_seed_bands.csv

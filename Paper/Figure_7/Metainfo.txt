@@ -1,0 +1,13 @@
+Name of Quantlet: Can liquidity Dynamics warn of Stablecoin Depeg Risk - Figure 7
+
+Published in: Can Liquidity Dynamics Warn of a Stablecoin Depeg?
+
+Description: Visualizes the temporal evolution of demeaned peg-centered and price-centered log-liquidity curves over a normalized +-50 tick window in the Uniswap V3 USDC-USDT 0.01% pool.
+
+Keywords: Cryptocurrency, Blockchain, Stablecoins, Decentralized Finance, Liquidity, Depeg risk, Functional Data Analysis, Liquidity Curve, Reference Frame, Heatmap
+
+Author: Owen Chaffard
+
+Submitted: 15.12.2026
+
+Datafile: liquidity_heatmaps_demeaned.npz

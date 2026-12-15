@@ -1,0 +1,13 @@
+Name of Quantlet: Can liquidity Dynamics warn of Stablecoin Depeg Risk - Figure 8
+
+Published in: Can Liquidity Dynamics Warn of a Stablecoin Depeg?
+
+Description: Shows rolling functional principal component analysis (FPCA) eigenvalue decay and cumulative proportion of variance explained (K = 3..7) for peg-centered and price-centered log-liquidity curves.
+
+Keywords: Cryptocurrency, Blockchain, Stablecoins, Decentralized Finance, Liquidity, Depeg risk, Functional PCA, Low-Rank Approximation, Liquidity Curve
+
+Author: Owen Chaffard
+
+Submitted: 15.12.2026
+
+Datafile: rolling_fpca_summary.npz
