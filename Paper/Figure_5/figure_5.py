@@ -50,12 +50,8 @@ def main():
         ax_w = ax.twinx()
         ax_w.bar(w.index, w.to_numpy(), width=0.008, color="#8c96a0", alpha=0.26, lw=0, zorder=0)
         ax_w.set_ylim(0, w.max() * 3.6)
-        ax_w.set_yticks([0.0, 0.05, 0.10])
-        if j == 1:
-            ax_w.set_ylabel("Weight", color="0.35")
-            ax_w.tick_params(axis="y", colors="0.35", labelsize=8)
-        else:
-            ax_w.tick_params(axis="y", labelright=False, length=0)
+        ax_w.set_yticks([])
+        ax_w.tick_params(axis="y", length=0)
 
         ax.set_zorder(ax_w.get_zorder() + 1)
         ax.patch.set_visible(False)
