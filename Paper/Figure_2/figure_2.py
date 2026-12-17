@@ -23,7 +23,8 @@ import pandas as pd
 HERE = Path(__file__).resolve().parent
 BLUE = "#155799"
 CRIMSON = "#dc143c"
-CHARCOAL = "#222222"
+SLOPE = "#111111"
+REF_TICK = "0.50"
 
 
 def fmt_dollars(x, _pos=None):
@@ -32,20 +33,6 @@ def fmt_dollars(x, _pos=None):
     if abs(x) < 1.0:
         return f"${x * 1e3:.0f}k"
     return f"${x:.0f}M" if abs(x - round(x)) < 1e-6 else f"${x:.1f}M"
-
-
-def fmt_val(v_M: float) -> str:
-    if v_M < 0.5:
-        return f"${v_M * 1e3:.0f}k"
-    if v_M < 1.0:
-        return f"${v_M:.2f}M"
-    return f"${v_M:.1f}M"
-
-
-def fmt_slope(v_M: float) -> str:
-    if v_M < 0.1:
-        return f"${v_M * 1e3:.0f}k/tick"
-    return f"${v_M:.2f}M/tick"
 
 
 def load_snapshot(csv_path: Path, k_max: int = 50) -> dict:
@@ -93,30 +80,30 @@ def main():
     })
 
     fig, axes = plt.subplots(
-        2, 2, figsize=(12.4, 5.9),
-        gridspec_kw={"height_ratios": [1.08, 1.0], "hspace": 0.28, "wspace": 0.20},
+        2, 2, figsize=(12.2, 5.75),
+        gridspec_kw={"height_ratios": [1.0, 1.08], "hspace": 0.25, "wspace": 0.18},
     )
 
     specs = [
-        (snap_a, "(a) Globally imbalanced, locally even\n11 October 2025 (00:00 UTC)"),
-        (snap_b, "(b) Globally balanced, locally uneven\n9 November 2025 (00:00 UTC)"),
+        (snap_a, "(a) 11 October 2025, 00:00 UTC"),
+        (snap_b, "(b) 9 November 2025, 00:00 UTC"),
     ]
 
-    ymax_g = 25.5
+    ymax_g = 22.5
 
     for col, (sp, title) in enumerate(specs):
         ax_g, ax_l = axes[0, col], axes[1, col]
-        m, dn, up, imb, k = sp["m"], sp["dn"], sp["up"], sp["imb"], sp["k"]
+        m, dn, up, k = sp["m"], sp["dn"], sp["up"], sp["k"]
         x_dn, y_dn = np.r_[-m[::-1], 0], np.r_[dn[::-1], 0.0]
         x_up, y_up = np.r_[0, m], np.r_[0.0, up]
 
-        # Top row: Global ±50 ticks (shared y-scale)
-        ax_g.axvspan(-3, 3, ymin=0.0, ymax=0.78, color="0.86", alpha=0.55, zorder=0)
-        ax_g.fill_between(x_dn, 0, y_dn, step="mid", color=CRIMSON, alpha=0.20, lw=0)
-        ax_g.step(x_dn, y_dn, where="mid", color=CRIMSON, lw=2.1)
-        ax_g.fill_between(x_up, 0, y_up, step="mid", color=BLUE, alpha=0.20, lw=0)
-        ax_g.step(x_up, y_up, where="mid", color=BLUE, lw=2.1)
-        ax_g.axvline(0, ymin=0.0, ymax=0.78, color=CHARCOAL, ls="--", lw=1.15)
+        # Top row: Global ±50 ticks (clean, no in-plot text)
+        ax_g.axvspan(-3, 3, color="0.88", alpha=0.55, zorder=0)
+        ax_g.fill_between(x_dn, 0, y_dn, step="mid", color=CRIMSON, alpha=0.22, lw=0)
+        ax_g.step(x_dn, y_dn, where="mid", color=CRIMSON, lw=2.0)
+        ax_g.fill_between(x_up, 0, y_up, step="mid", color=BLUE, alpha=0.22, lw=0)
+        ax_g.step(x_up, y_up, where="mid", color=BLUE, lw=2.0)
+        ax_g.axvline(0, color=REF_TICK, ls=":", lw=1.1, zorder=3)
 
         ax_g.set_xlim(-51, 51)
         ax_g.set_ylim(0, ymax_g)
@@ -124,42 +111,34 @@ def main():
         ax_g.yaxis.set_major_formatter(FuncFormatter(fmt_dollars))
         ax_g.set_title(title, pad=8)
 
-        ax_g.text(-47, dn[-1] + 1.2, fmt_val(dn[-1]), color=CRIMSON, fontsize=10.8, fontweight="bold", ha="left")
-        ax_g.text(47, up[-1] + 1.2, fmt_val(up[-1]), color=BLUE, fontsize=10.8, fontweight="bold", ha="right")
-        ax_g.text(0.50, 0.93, f"Global imbalance = {imb:+.2f}", transform=ax_g.transAxes,
-                  fontsize=10.5, color=CHARCOAL, fontweight="bold", ha="center", va="top")
-
-        # Bottom row: Local ±5 ticks (panel-specific y-scale to expose local symmetry/asymmetry)
+        # Bottom row: Local ±5 ticks with prominent 3-tick slope lines
         z = 5
-        ax_l.axvspan(-3, 3, color="0.86", alpha=0.35, zorder=0)
+        ax_l.axvspan(-3, 3, color="0.88", alpha=0.40, zorder=0)
         ax_l.fill_between(np.r_[-np.arange(1, z + 1)[::-1], 0], 0, np.r_[dn[:z][::-1], 0.0],
-                          step="mid", color=CRIMSON, alpha=0.18, lw=0)
+                          step="mid", color=CRIMSON, alpha=0.14, lw=0)
         ax_l.step(np.r_[-np.arange(1, z + 1)[::-1], 0], np.r_[dn[:z][::-1], 0.0],
-                  where="mid", color=CRIMSON, lw=2.2)
+                  where="mid", color=CRIMSON, lw=1.8, alpha=0.85, zorder=3)
         ax_l.fill_between(np.r_[0, np.arange(1, z + 1)], 0, np.r_[0.0, up[:z]],
-                          step="mid", color=BLUE, alpha=0.18, lw=0)
+                          step="mid", color=BLUE, alpha=0.14, lw=0)
         ax_l.step(np.r_[0, np.arange(1, z + 1)], np.r_[0.0, up[:z]],
-                  where="mid", color=BLUE, lw=2.2)
-        ax_l.axvline(0, color=CHARCOAL, ls="--", lw=1.15)
+                  where="mid", color=BLUE, lw=1.8, alpha=0.85, zorder=3)
+        ax_l.axvline(0, color=REF_TICK, ls=":", lw=1.1, zorder=2)
 
         sdn, sup = sp["slope_dn"], sp["slope_up"]
-        ax_l.plot([0, -3.0], [0, 3.0 * sdn], color=CHARCOAL, ls=":", lw=1.8)
-        ax_l.plot([0, 3.0], [0, 3.0 * sup], color=CHARCOAL, ls=":", lw=1.8)
-        ax_l.scatter([-1], [dn[0]], color=CRIMSON, s=36, zorder=5)
-        ax_l.scatter([1], [up[0]], color=BLUE, s=36, zorder=5)
+        # Prominent 3-tick local slope lines extending across ±3.5 ticks with clean endpoint markers
+        reach = 3.6
+        ax_l.plot([0, -reach], [0, reach * sdn], color=SLOPE, ls="--", lw=2.5, zorder=5)
+        ax_l.plot([0, reach], [0, reach * sup], color=SLOPE, ls="--", lw=2.5, zorder=5)
+        ax_l.scatter([-3, 3], [3.0 * sdn, 3.0 * sup], color=SLOPE, edgecolor="white",
+                     linewidth=0.9, s=42, zorder=6)
 
-        ymax_l = max(dn[z - 1], up[z - 1], 3.0 * max(sdn, sup)) * 1.48
-        ax_l.set_xlim(-5.4, 5.4)
+        ymax_l = max(dn[z - 1], up[z - 1], reach * max(sdn, sup)) * 1.12
+        ax_l.set_xlim(-5.3, 5.3)
         ax_l.set_ylim(0, ymax_l)
         ax_l.set_xticks([-5, -3, -1, 0, 1, 3, 5])
         ax_l.yaxis.set_major_locator(MaxNLocator(nbins=4))
         ax_l.yaxis.set_major_formatter(FuncFormatter(fmt_dollars))
         ax_l.set_xlabel(f"Tick displacement $m$ from current tick ($k_t = {k:+d}$)", labelpad=5)
-
-        ax_l.text(-5.05, ymax_l * 0.93, f"1-tick: {fmt_val(dn[0])}\nslope: {fmt_slope(sdn)}",
-                  fontsize=10.0, color=CRIMSON, fontweight="bold", va="top", ha="left")
-        ax_l.text(5.05, ymax_l * 0.93, f"1-tick: {fmt_val(up[0])}\nslope: {fmt_slope(sup)}",
-                  fontsize=10.0, color=BLUE, fontweight="bold", va="top", ha="right")
 
         if col == 0:
             ax_g.set_ylabel("Global swap size ($)\n(±50 ticks)")
@@ -170,19 +149,21 @@ def main():
     fig.align_ylabels(axes[:, 0])
 
     handles = [
-        Patch(facecolor=CRIMSON, edgecolor=CRIMSON, alpha=0.7, label="Buy USDT (price down)"),
-        Patch(facecolor=BLUE, edgecolor=BLUE, alpha=0.7, label="Buy USDC (price up)"),
-        Patch(facecolor="0.86", edgecolor="0.6", alpha=0.7, label="Local ±3-tick window"),
-        Line2D([0], [0], color=CHARCOAL, ls=":", lw=1.8, label="3-tick local slope"),
-        Line2D([0], [0], color=CHARCOAL, ls="--", lw=1.15, label="Current pool tick"),
+        Patch(facecolor=CRIMSON, edgecolor=CRIMSON, alpha=0.75, label="Buy USDT (price down)"),
+        Patch(facecolor=BLUE, edgecolor=BLUE, alpha=0.75, label="Buy USDC (price up)"),
+        Patch(facecolor="0.88", edgecolor="0.65", alpha=0.75, label="Local ±3-tick window"),
+        Line2D([0], [0], color=SLOPE, ls="--", lw=2.5, marker="o", markersize=5.5,
+               markerfacecolor=SLOPE, markeredgecolor="white", markeredgewidth=0.8,
+               label="3-tick local slope"),
+        Line2D([0], [0], color=REF_TICK, ls=":", lw=1.2, label="Current pool tick"),
     ]
     fig.legend(
         handles=handles,
         loc="lower center",
         ncol=5,
         frameon=False,
-        bbox_to_anchor=(0.5, -0.04),
-        columnspacing=1.15,
+        bbox_to_anchor=(0.5, -0.045),
+        columnspacing=1.1,
         handletextpad=0.45,
         fontsize=10.6,
     )
