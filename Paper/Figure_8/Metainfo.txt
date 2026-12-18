@@ -2,7 +2,7 @@ Name of Quantlet: Can liquidity Dynamics warn of Stablecoin Depeg Risk - Figure 
 
 Published in: Can Liquidity Dynamics Warn of a Stablecoin Depeg?
 
-Description: Shows the spatial low-pass filtering effect of the degree-7 Gegenbauer projection on empirical LP position widths (raw liquidity density L vs. window TVL), the joint (K, alpha) 1-tick noise variance pass-through heatmap, and the rolling 30-day effective spatial sample size M_eff alongside spatial-adjusted BIC degree selection over 2022-2026.
+Description: Shows the spatial low-pass filtering effect of the degree-7 Gegenbauer projection on pre-holdout empirical LP position widths (raw liquidity density L vs. window TVL), the joint (K, alpha) 1-tick noise variance pass-through heatmap, and the rolling 30-day effective spatial sample size M_eff alongside spatial-adjusted BIC degree selection over the pre-holdout period (January 2022 - January 2025).
 
 Keywords: Cryptocurrency, Blockchain, Stablecoins, Decentralized Finance, Liquidity, Depeg risk, Gegenbauer Polynomials, Spatial Filter, Model Selection
 
